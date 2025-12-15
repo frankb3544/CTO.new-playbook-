@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 
 export type Theme = 'light' | 'dark'
+export type Category = 'buyer' | 'seller' | 'investor' | 'explore' | null
 
 interface AppState {
   theme: Theme
@@ -10,6 +11,8 @@ interface AppState {
   setUserSelection: (selection: string) => void
   content: string
   setContent: (content: string) => void
+  selectedCategory: Category
+  setSelectedCategory: (category: Category) => void
 }
 
 export const useAppStore = create<AppState>()(
@@ -21,6 +24,8 @@ export const useAppStore = create<AppState>()(
       setUserSelection: (selection) => set({ userSelection: selection }),
       content: '',
       setContent: (content) => set({ content }),
+      selectedCategory: null,
+      setSelectedCategory: (category) => set({ selectedCategory: category }),
     }),
     {
       name: 'app-storage',
